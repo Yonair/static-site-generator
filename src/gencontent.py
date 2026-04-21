@@ -10,7 +10,7 @@ def extract_title(markdown):
     raise ValueError("Markdown does not start with a level 1 heading")
     
 
-def generate_page(from_path, template_path, dest_path):
+def generate_page(from_path, template_path, dest_path, basepath):
     print(f"Generating page from {from_path} to {dest_path} using {template_path}")
     with open(from_path, "r") as f:
         markdown = f.read()
@@ -19,13 +19,15 @@ def generate_page(from_path, template_path, dest_path):
     converted_markdown = markdown_to_html_node(markdown).to_html()
     title = extract_title(markdown)
     page = template.replace("{{ Title }}", title).replace("{{ Content }}", converted_markdown)
+    page = page.replace('src="/', f'src="{basepath}')
+    page = page.replace('href="/', f'href="{basepath}')
     dir_name = os.path.dirname(dest_path)
     if dir_name:
         os.makedirs(dir_name, exist_ok=True)
     with open(dest_path, "w") as f:
         f.write(page)
 
-def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, basepath):
     os.makedirs(dest_dir_path, exist_ok=True)
 
     for entry in os.listdir(dir_path_content):
