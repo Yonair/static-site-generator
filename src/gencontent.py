@@ -37,7 +37,7 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, bas
         if os.path.isfile(entry_path):
             if entry.endswith(".md"):
                 html_dest_path = dest_path.replace(".md", ".html")
-                generate_page(entry_path, template_path, html_dest_path)
+                generate_page(entry_path, template_path, html_dest_path,basepath)
         else:
-            generate_pages_recursive(entry_path, template_path, dest_path)
+            generate_pages_recursive(entry_path, template_path, dest_path, basepath)
 
